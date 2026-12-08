@@ -1,0 +1,76 @@
+# chesswm: ~/.config/chesswm/config.toml
+#
+# Token pessoal do Lichess, com os escopos board:play, challenge:read e
+# challenge:write. Crie em:
+# https://lichess.org/account/oauth/token/create?scopes[]=board:play&scopes[]=challenge:read&scopes[]=challenge:write&description=chesswm
+#
+# Ordem de prioridade: variável LICHESS_TOKEN > token_command > token.
+# token = "lip_..."
+# token_command = "pass show lichess/token"
+
+# server = "https://lichess.org"
+
+[board]
+# Lado do tabuleiro em pixels (lógicos). Sem valor: ~70% da altura do monitor.
+# size = 640
+coordinates = true
+# Duração da animação das peças em ms (o Lichess usa 200). 0 desativa.
+animation_ms = 200
+show_legal_moves = true
+highlight_last_move = true
+highlight_check = true
+premoves = true
+# Promoção automática para dama: "never", "premove" (só em pré-lances) ou "always"
+auto_queen = "premove"
+# Mantém a janela acima das outras
+always_on_top = true
+# Abre o tabuleiro sozinho quando uma partida nova começa
+open_on_game_start = true
+
+[sound]
+enabled = true
+# Volume dos sons embutidos (0.0 - 1.0)
+volume = 0.8
+opponent_move = true
+own_move = false
+game_start = true
+game_end = true
+challenge = true
+low_time = true
+low_time_seconds = 20
+# Player de áudio; {file} é trocado pelo arquivo. Padrão: detecta
+# pw-play, paplay, aplay ou ffplay.
+# command = "pw-play --volume 0.6 {file}"
+# Arquivos próprios (wav/ogg/mp3, conforme o player):
+# move_file = "~/sons/move.ogg"
+# capture_file = "~/sons/capture.ogg"
+# notify_file = "~/sons/notify.ogg"
+# low_time_file = "~/sons/lowtime.ogg"
+
+[status]
+# Campos: {my_time} {opp_time} {white_time} {black_time} {my_symbol} {opp_symbol}
+#         {me} {opponent} {opp_rating} {white} {black} {last} {last_san} {last_uci}
+#         {turn} {turn_color} {result} {reason} {outcome} {time_control} {speed}
+#         {moves} {id}
+format = "{my_symbol} {my_time}  {opp_symbol} {opp_time}  {last}  {turn}"
+finished_format = "♞ {result} {reason}"
+idle_format = "♞"
+seeking_format = "♞ procurando…"
+# Campos: {challenger} {time_control} {rating} {variant}
+challenge_format = "♞ desafio de {challenger} ({time_control})"
+# Texto quando o daemon não está rodando (vazio esconde o bloco)
+offline_format = ""
+my_turn_text = "sua vez"
+opponent_turn_text = "vez de {opponent}"
+my_turn_color = "#9bc700"
+low_time_color = "#e5533d"
+finished_color = ""
+low_time_seconds = 30
+
+[hotkeys]
+# Atalhos globais (X11) tratados pelo próprio daemon. Deixe vazio para
+# desativar e use os atalhos do seu WM chamando `chesswm toggle`.
+# Modificadores: super, ctrl, alt, shift. Ex.: "super+ctrl+c", "super+F12".
+toggle = "super+ctrl+c"
+show = ""
+hide = ""
