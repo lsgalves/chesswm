@@ -34,13 +34,20 @@ The board interface and the default status bar texts are in Portuguese (for exam
 
 ## Installation
 
-Requires Rust ≥ 1.82 and an X11 server (Wayland works, but without chesswm's own
-global shortcut). For sounds, one of these players: `pw-play`, `paplay`, `aplay` or
-`ffplay`.
+Requires an X11 server (Wayland works, but without chesswm's own global shortcut). For
+sounds, one of these players: `pw-play`, `paplay`, `aplay` or `ffplay`.
+
+**Prebuilt binary:** download the archive for your architecture (x86_64 or aarch64, glibc
+2.35 or newer) from the [releases page](https://github.com/lsgalves/chesswm/releases),
+extract it and put `chesswm` somewhere in your `PATH`, such as `~/.local/bin`.
+
+**From crates.io** (requires Rust ≥ 1.82):
 
 ```sh
-cargo install --path . --locked
+cargo install chesswm --locked
 ```
+
+To install from a clone of this repository, use `cargo install --path . --locked`.
 
 `--locked` is required: without it, `cargo install` ignores `Cargo.lock` and pulls the
 newest versions of the dependencies, which need Rust ≥ 1.85 (edition 2024).

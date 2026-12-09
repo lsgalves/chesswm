@@ -5,6 +5,11 @@ edition = "2021"
 rust-version = "1.82"
 license = "GPL-2.0-or-later"
 description = "Lichess Board API chess client for window managers like i3"
+repository = "https://github.com/lsgalves/chesswm"
+keywords = ["chess", "lichess", "i3", "window-manager", "status-bar"]
+categories = ["games", "command-line-utilities"]
+# crates.io loads the README images from the repository, so they stay out of the package.
+exclude = ["/.github", "/docs"]
 
 [dependencies]
 anyhow = "1"
